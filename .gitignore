@@ -1,0 +1,8 @@
+android/.gradle/
+android/build/
+android/app/build/
+node_modules/
+.env
+backend/.env
+.DS_Store
+.vscode/

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Focus Guard</string>
+    <string name="accessibility_service_label">Focus Guard Blocker</string>
+    <string name="accessibility_service_description">Detects blocked apps, Instagram Reels, YouTube Shorts, and distracting websites during focus sessions. Processed 100% on-device.</string>
+</resources>

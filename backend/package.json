@@ -1,0 +1,15 @@
+{
+  "name": "focus-guard-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "100% free, zero-dependency Node.js REST API for Focus Guard mobile app.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
