@@ -1697,6 +1697,7 @@ input[type="range"] {
     gap: 0;
     height: 100dvh;
     overflow-y: auto;
+    align-items: flex-start;
   }
   .desktop-side {
     display: flex;

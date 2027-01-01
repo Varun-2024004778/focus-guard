@@ -83,11 +83,12 @@
   function renderApiStatus(online) {
     const side = $('#sideApiBadge');
     const pill = $('#settingsSyncPill');
+    const isStaticSite = !['localhost', '127.0.0.1'].includes(window.location.hostname);
     if (online) {
-      if (side) { side.textContent = '● API Live · 100% Free Forever'; side.style.color = 'var(--brand)'; }
+      if (side && !isStaticSite) { side.textContent = '● API Live'; side.style.color = 'var(--brand)'; }
       if (pill) { pill.textContent = 'API Live'; pill.style.color = 'var(--brand)'; pill.style.background = 'var(--brand-soft)'; }
     } else {
-      if (side) { side.textContent = '● Offline mode (local cache)'; side.style.color = 'var(--warn)'; }
+      if (side && !isStaticSite) { side.textContent = '● Offline mode (local cache)'; side.style.color = 'var(--warn)'; }
       if (pill) { pill.textContent = 'Offline'; pill.style.color = 'var(--warn)'; pill.style.background = 'var(--warn-soft)'; }
     }
   }
