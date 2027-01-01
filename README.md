@@ -3,6 +3,7 @@
 Focus Guard is an Android-focused productivity app designed to help users stay concentrated, manage study sessions, and reduce digital distractions.
 
 It combines a study timer, Pomodoro timer, stopwatch, app and website blocking, and distraction analytics in one interface.
+live:-https://app.netlify.com/projects/focus-guard-0903/manage
 
 - **Platform:** Android only (`focus-guard.apk`)
 - **Storage & Execution:** 100% offline on-device
