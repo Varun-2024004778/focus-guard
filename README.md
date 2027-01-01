@@ -1,55 +1,44 @@
 # Focus Guard
 
-100% free-forever study timer, Pomodoro, Strict Mode, YouTube Study Mode, focus sounds, study groups, and screen-time tracker — with **separated Frontend & Backend**.
+Focus Guard is an Android-focused productivity app designed to help users stay concentrated, manage study sessions, and reduce digital distractions.
 
-## Folder Structure
-```text
-├── backend/              # Standalone Node.js REST API (port 4000, zero npm deps!)
-│   ├── src/
-│   │   ├── server.js     # HTTP server + CORS + JSON body parser
-│   │   ├── routes.js     # All /api/* endpoints
-│   │   ├── db.js         # Persistent atomic JSON datastore (backend/data/db.json)
-│   │   └── validators.js # Input validation & sanitization
-│   ├── tests/api.test.js # Backend unit test suite
-│   ├── package.json
-│   └── README.md
-├── frontend/             # Installable mobile PWA (HTML/CSS/JS + offline sounds)
-│   ├── index.html
-│   ├── styles.css
-│   ├── config.js         # Configurable API base URL
-│   ├── api.js            # REST API client (with offline fallback)
-│   ├── app.js            # UI, timers, audio engine & API sync
-│   ├── manifest.json     # PWA manifest for mobile Home Screen install
-│   ├── sw.js             # Offline service worker
-│   └── assets/           # Original Focus Guard icon & mascot
-├── focus-guard-design.md # Full mobile UX/UI spec + native Android/iOS blueprint
-└── regain-research.md    # Research collected from regainapp.ai
-```
+It combines a study timer, Pomodoro timer, stopwatch, app and website blocking, and distraction analytics in one interface.
 
-## Quick Start (2 Terminals)
+- **Platform:** Android only (`focus-guard.apk`)
+- **Storage & Execution:** 100% offline on-device
 
-**Terminal 1 — Start Backend API:**
-```powershell
-cd backend
-npm start
-# Health check: http://localhost:4000/api/health
-```
+## Features
 
-**Terminal 2 — Serve Frontend PWA:**
-```powershell
-cd frontend
-npx serve -l 3000
-# Open http://localhost:3000 on PC
-# Or open http://<YOUR-PC-WIFI-IP>:3000 on your mobile phone!
-```
+### Focus Tools
+- **Timer:** Set a study goal and choose a duration.
+- **Pomodoro:** Work in focused intervals with breaks.
+- **Stopwatch:** Track elapsed time.
+- **Preset durations:** Choose from 15, 25, 45, 60, or 90 minutes.
+- **Custom duration:** Set a session length of your choice.
+- **Study goal:** Set a daily focus goal.
+- **Floating timer popup:** Keep a draggable countdown pill visible over other apps while a focus session is active.
 
-## Test Backend
-```powershell
-cd backend
-npm test
-```
+### Distraction Protection
+- **Strict Mode:** Lock the focus session and prevent early exit until the session is complete.
+- **Always-allowed apps:** Keep essential services available, including phone calls, SMS, maps, and payments (PhonePe, Google Pay, Paytm, YONO, etc.).
+- **App blocking:** Choose and block selected installed apps during active focus sessions.
+- **Reels and Shorts blocking:** Reduce access to short-form video distractions on Instagram and YouTube while keeping core features usable.
+- **Website blocking:** Block selected distracting websites during focus sessions.
 
-## Install on Your Mobile
-1. Open the frontend URL on Chrome (Android) or Safari (iOS).
-2. Tap **Add to Home Screen** (or **Install app**).
-3. In **Settings → API Server URL**, point your phone to `http://<YOUR-PC-WIFI-IP>:4000/api` (or any free cloud host where you deploy `backend/`).
+### Focus Analytics
+- Detect the **top 5 distracting apps** from real daily phone usage.
+- View real-time focus and distraction statistics on-device.
+- Track streaks, daily goals, and a 30-day study record locally on your phone.
+
+## Main Screens
+- **Focus:** Timer, Pomodoro, stopwatch, session duration, daily goal, and Strict Mode.
+- **Guard:** App, Reels/Shorts, website blocking controls, and focus schedules.
+- **Stats:** Real-time focus statistics, 30-day study record, and top 5 distracting apps.
+- **Settings:** App info, Strict Mode safety rules, Android system permissions, and local data backup/reset.
+
+## Getting Started (Android Installation)
+1. Download `focus-guard.apk` (from the web download page or `android/app/build/outputs/apk/debug/focus-guard.apk`).
+2. Transfer or download the APK onto your Android phone.
+3. Open `focus-guard.apk` and follow Android's installation prompts (*Allow from this source* if asked).
+4. Launch **Focus Guard**, open **Settings → Android System Blocker**, and grant **Accessibility Service**, **Usage Access**, and **Display over other apps**.
+5. Set your daily focus goal, choose apps to guard in **Guard → + Choose Apps**, and start a focus session.
