@@ -417,6 +417,212 @@
       "sessions": [],
       "createdAt": "2027-01-01T10:32:05.248Z",
       "updatedAt": "2027-01-01T10:32:05.248Z"
+    },
+    "dev_a9koi4ih_myburpow": {
+      "deviceId": "dev_a9koi4ih_myburpow",
+      "displayName": "You",
+      "emoji": "🛡️",
+      "mode": "timer",
+      "timerMinutes": 25,
+      "pomoWork": 25,
+      "pomoShort": 5,
+      "pomoLong": 15,
+      "pomoRound": 1,
+      "pomoPhase": "focus",
+      "subject": "Study",
+      "subjects": [
+        "Study",
+        "Physics",
+        "Maths",
+        "Coding",
+        "Reading",
+        "Writing",
+        "Exam Prep"
+      ],
+      "strictMode": true,
+      "strictRule": "cooldown",
+      "theme": "emerald",
+      "sound": "none",
+      "soundVolume": 0.45,
+      "dailyGoalMins": 240,
+      "studyDaysTarget": 25,
+      "streak": 0,
+      "blockedCount": 0,
+      "savedMinutes": 0,
+      "phoneUnlocks": 0,
+      "restDates": [],
+      "dailyRecords": {},
+      "guards": {
+        "blockReels": true,
+        "blockShorts": true,
+        "blockTikTok": true,
+        "ytBlockShorts": true,
+        "ytBlockHome": true,
+        "ytOnlyStudy": true,
+        "blockAdult": true
+      },
+      "ytChannels": [
+        "Khan Academy",
+        "MIT OCW",
+        "3Blue1Brown",
+        "FreeCodeCamp"
+      ],
+      "blockedSites": [
+        "instagram.com",
+        "x.com",
+        "tiktok.com"
+      ],
+      "apps": [
+        {
+          "id": "instagram",
+          "name": "Instagram",
+          "icon": "📸",
+          "category": "distracting",
+          "blocked": true,
+          "limit": 30,
+          "used": 0,
+          "opens": 0,
+          "domain": "instagram.com"
+        },
+        {
+          "id": "youtube",
+          "name": "YouTube",
+          "icon": "▶️",
+          "category": "mixed",
+          "blocked": true,
+          "limit": 45,
+          "used": 0,
+          "opens": 0,
+          "domain": "youtube.com"
+        },
+        {
+          "id": "tiktok",
+          "name": "TikTok",
+          "icon": "🎵",
+          "category": "distracting",
+          "blocked": true,
+          "limit": 20,
+          "used": 0,
+          "opens": 0,
+          "domain": "tiktok.com"
+        },
+        {
+          "id": "snapchat",
+          "name": "Snapchat",
+          "icon": "👻",
+          "category": "distracting",
+          "blocked": true,
+          "limit": 15,
+          "used": 0,
+          "opens": 0,
+          "domain": "snapchat.com"
+        },
+        {
+          "id": "x",
+          "name": "X (Twitter)",
+          "icon": "𝕏",
+          "category": "distracting",
+          "blocked": false,
+          "limit": 20,
+          "used": 0,
+          "opens": 0,
+          "domain": "x.com"
+        },
+        {
+          "id": "reddit",
+          "name": "Reddit",
+          "icon": "👽",
+          "category": "distracting",
+          "blocked": false,
+          "limit": 25,
+          "used": 0,
+          "opens": 0,
+          "domain": "reddit.com"
+        },
+        {
+          "id": "whatsapp",
+          "name": "WhatsApp",
+          "icon": "💬",
+          "category": "mixed",
+          "blocked": false,
+          "limit": 40,
+          "used": 0,
+          "opens": 0,
+          "domain": "web.whatsapp.com"
+        },
+        {
+          "id": "notion",
+          "name": "Notion",
+          "icon": "📝",
+          "category": "productive",
+          "blocked": false,
+          "limit": 180,
+          "used": 0,
+          "opens": 0,
+          "domain": "notion.so"
+        },
+        {
+          "id": "docs",
+          "name": "Study PDFs",
+          "icon": "📚",
+          "category": "productive",
+          "blocked": false,
+          "limit": 240,
+          "used": 0,
+          "opens": 0,
+          "domain": "scholar.google.com"
+        }
+      ],
+      "schedules": [
+        {
+          "id": "s1",
+          "name": "Morning Study",
+          "time": "06:00 – 09:00",
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "enabled": true,
+          "strict": true
+        },
+        {
+          "id": "s2",
+          "name": "Deep Work Block",
+          "time": "14:00 – 17:00",
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "enabled": true,
+          "strict": false
+        },
+        {
+          "id": "s3",
+          "name": "Sleep Guard",
+          "time": "23:00 – 06:00",
+          "days": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "enabled": true,
+          "strict": true
+        }
+      ],
+      "sessions": [],
+      "createdAt": "2027-01-01T10:45:44.085Z",
+      "updatedAt": "2027-01-01T10:45:44.085Z"
     }
   }
 }
