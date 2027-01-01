@@ -53,12 +53,12 @@ class GuardConfigStore(context: Context) {
         set(value) = prefs.edit().putStringSet("blocked_domains", value).apply()
 
     fun incrementBlockedCount(): Int {
-        val next = prefs.getInt("blocked_count", 14) + 1
+        val next = prefs.getInt("blocked_count", 0) + 1
         prefs.edit().putInt("blocked_count", next).apply()
         return next
     }
 
-    fun getBlockedCount(): Int = prefs.getInt("blocked_count", 14)
+    fun getBlockedCount(): Int = prefs.getInt("blocked_count", 0)
 
     fun syncFromWebJson(jsonStr: String) {
         try {
@@ -72,7 +72,9 @@ class GuardConfigStore(context: Context) {
                 val arr: JSONArray = obj.getJSONArray("blockedApps")
                 val pkgs = mutableSetOf<String>()
                 for (i in 0 until arr.length()) {
-                    when (arr.getString(i).lowercase()) {
+                    val raw = arr.getString(i).trim()
+                    val lower = raw.lowercase()
+                    when (lower) {
                         "instagram" -> pkgs.add("com.instagram.android")
                         "youtube" -> pkgs.add("com.google.android.youtube")
                         "tiktok" -> {
@@ -82,9 +84,10 @@ class GuardConfigStore(context: Context) {
                         "snapchat" -> pkgs.add("com.snapchat.android")
                         "x" -> pkgs.add("com.twitter.android")
                         "reddit" -> pkgs.add("com.reddit.frontpage")
+                        else -> if (raw.contains(".") && !UsageStatsHelper.isAlwaysAllowedPackage(raw)) pkgs.add(raw)
                     }
                 }
-                blockedPackages = pkgs
+                blockedPackages = pkgs.filterNot { UsageStatsHelper.isAlwaysAllowedPackage(it) }.toSet()
             }
 
             if (obj.has("blockedSites")) {

@@ -32,10 +32,17 @@ class FocusAccessibilityService : AccessibilityService() {
         val pkg = event.packageName?.toString() ?: return
         if (pkg == packageName) return
 
-        // Always allow phone dialer, SMS, and system UI
-        if (pkg.contains("dialer") || pkg.contains("telecom") || pkg == "com.android.systemui") return
+        // Always allow phone dialer, SMS, system UI, maps, and payment/banking apps
+        if (UsageStatsHelper.isAlwaysAllowedPackage(pkg)) return
 
-        // 1. Short-form feed blocking (Reels / Shorts) works even outside sessions
+        // Only block distractions while a focus timer session is active
+        if (!store.isFocusActive) return
+        if (store.focusEndEpochMs > 0L && System.currentTimeMillis() > store.focusEndEpochMs) {
+            store.isFocusActive = false
+            return
+        }
+
+        // 1. Short-form feed blocking (Reels / Shorts) during active focus session
         if (pkg == "com.instagram.android" && store.blockReels) {
             if (hasNodeWithIdOrText(rootInActiveWindow, "clips_viewer", "Reels")) {
                 launchBlockScreen("Instagram Reels", "Reels blocked — DMs & search stay usable")
@@ -50,18 +57,22 @@ class FocusAccessibilityService : AccessibilityService() {
             }
         }
 
-        if (!store.isFocusActive) return
-
         // 2. Full app blocking during active focus session
         if (store.blockedPackages.contains(pkg)) {
-            val friendly = pkg.substringAfterLast('.').replaceFirstChar { it.uppercase() }
+            val friendly = try {
+                val info = packageManager.getApplicationInfo(pkg, 0)
+                packageManager.getApplicationLabel(info).toString()
+            } catch (_: Exception) {
+                pkg.substringAfterLast('.').replaceFirstChar { it.uppercase() }
+            }
             launchBlockScreen("$friendly is Guarded", "Focus session is active")
             return
         }
 
-        // 3. Browser URL blocking
+        // 3. Browser URL blocking (never block payment/UPI/banking pages)
         if (browserPackages.contains(pkg)) {
             val urlText = findUrlBarText(rootInActiveWindow)?.lowercase() ?: return
+            if (UsageStatsHelper.isPaymentUrl(urlText)) return
             for (domain in store.blockedDomains) {
                 if (urlText.contains(domain)) {
                     launchBlockScreen("$domain is Blocked", "Distracting site guarded during focus")

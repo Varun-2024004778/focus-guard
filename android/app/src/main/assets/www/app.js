@@ -33,7 +33,7 @@
       pomoRound: 1, pomoPhase: 'focus', subject: 'Study',
       subjects: ['Study', 'Physics', 'Maths', 'Coding', 'Reading', 'Writing', 'Exam Prep'],
       strictMode: true, strictRule: 'cooldown', theme: 'emerald', sound: 'none',
-      soundVolume: 0.45, dailyGoalMins: 240, studyDaysTarget: 25, restDates: [], streak: 12, blockedCount: 14, savedMinutes: 130, phoneUnlocks: 34,
+      soundVolume: 0.45, dailyGoalMins: 240, studyDaysTarget: 25, restDates: [], streak: 0, blockedCount: 0, savedMinutes: 0, phoneUnlocks: 0,
       guards: {
         blockReels: true, blockShorts: true, blockTikTok: true,
         ytBlockShorts: true, ytBlockHome: true, ytOnlyStudy: true, blockAdult: true
@@ -41,15 +41,15 @@
       ytChannels: ['Khan Academy', 'MIT OCW', '3Blue1Brown', 'FreeCodeCamp'],
       blockedSites: ['instagram.com', 'x.com', 'tiktok.com'],
       apps: [
-        { id: 'instagram', name: 'Instagram', icon: '📸', category: 'distracting', blocked: true, limit: 30, used: 54, opens: 19, domain: 'instagram.com' },
-        { id: 'youtube', name: 'YouTube', icon: '▶️', category: 'mixed', blocked: true, limit: 45, used: 42, opens: 11, domain: 'youtube.com' },
-        { id: 'tiktok', name: 'TikTok', icon: '🎵', category: 'distracting', blocked: true, limit: 20, used: 28, opens: 14, domain: 'tiktok.com' },
-        { id: 'snapchat', name: 'Snapchat', icon: '👻', category: 'distracting', blocked: true, limit: 15, used: 12, opens: 9, domain: 'snapchat.com' },
-        { id: 'x', name: 'X (Twitter)', icon: '𝕏', category: 'distracting', blocked: false, limit: 20, used: 16, opens: 8, domain: 'x.com' },
-        { id: 'reddit', name: 'Reddit', icon: '👽', category: 'distracting', blocked: false, limit: 25, used: 14, opens: 6, domain: 'reddit.com' },
-        { id: 'whatsapp', name: 'WhatsApp', icon: '💬', category: 'mixed', blocked: false, limit: 40, used: 22, opens: 18, domain: 'web.whatsapp.com' },
-        { id: 'notion', name: 'Notion', icon: '📝', category: 'productive', blocked: false, limit: 180, used: 38, opens: 5, domain: 'notion.so' },
-        { id: 'docs', name: 'Study PDFs', icon: '📚', category: 'productive', blocked: false, limit: 240, used: 64, opens: 4, domain: 'scholar.google.com' }
+        { id: 'instagram', name: 'Instagram', icon: '📸', category: 'distracting', blocked: true, limit: 30, used: 0, opens: 0, domain: 'instagram.com' },
+        { id: 'youtube', name: 'YouTube', icon: '▶️', category: 'mixed', blocked: true, limit: 45, used: 0, opens: 0, domain: 'youtube.com' },
+        { id: 'tiktok', name: 'TikTok', icon: '🎵', category: 'distracting', blocked: true, limit: 20, used: 0, opens: 0, domain: 'tiktok.com' },
+        { id: 'snapchat', name: 'Snapchat', icon: '👻', category: 'distracting', blocked: true, limit: 15, used: 0, opens: 0, domain: 'snapchat.com' },
+        { id: 'x', name: 'X (Twitter)', icon: '𝕏', category: 'distracting', blocked: false, limit: 20, used: 0, opens: 0, domain: 'x.com' },
+        { id: 'reddit', name: 'Reddit', icon: '👽', category: 'distracting', blocked: false, limit: 25, used: 0, opens: 0, domain: 'reddit.com' },
+        { id: 'whatsapp', name: 'WhatsApp', icon: '💬', category: 'mixed', blocked: false, limit: 40, used: 0, opens: 0, domain: 'web.whatsapp.com' },
+        { id: 'notion', name: 'Notion', icon: '📝', category: 'productive', blocked: false, limit: 180, used: 0, opens: 0, domain: 'notion.so' },
+        { id: 'docs', name: 'Study PDFs', icon: '📚', category: 'productive', blocked: false, limit: 240, used: 0, opens: 0, domain: 'scholar.google.com' }
       ],
       schedules: [
         { id: 's1', name: 'Morning Study', time: '06:00 – 09:00', days: [1,2,3,4,5,6], enabled: true, strict: true },
@@ -249,8 +249,10 @@
     },
     updateWaveUI() {
       const info = SOUND_LIST.find((s) => s.id === state.sound) || SOUND_LIST[0];
-      $('#miniAudioLabel').textContent = info.name;
-      $('#miniWave').classList.toggle('paused', this.current === 'none');
+      const lbl = $('#miniAudioLabel');
+      if (lbl) lbl.textContent = info.name;
+      const wave = $('#miniWave');
+      if (wave) wave.classList.toggle('paused', this.current === 'none');
     }
   };
 
@@ -306,8 +308,25 @@
     container.innerHTML = html;
   }
 
+  function computeLiveStreak() {
+    const studiedDays = new Set(state.sessions.map((s) => dateKey(s.date)));
+    let streak = 0;
+    const d = new Date();
+    // If today has no session yet, check if yesterday started a streak
+    const todayK = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    if (!studiedDays.has(todayK)) d.setDate(d.getDate() - 1);
+    while (true) {
+      const k = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+      if (!studiedDays.has(k)) break;
+      streak++;
+      d.setDate(d.getDate() - 1);
+    }
+    state.streak = streak;
+    return streak;
+  }
+
   function renderHome() {
-    $('#streakDays').textContent = `${state.streak}d streak`;
+    $('#streakDays').textContent = `${computeLiveStreak()}d streak`;
     $('#currentSubject').textContent = state.subject;
     $('#strictToggle').classList.toggle('on', state.strictMode);
     $('#strictToggle').setAttribute('aria-pressed', String(state.strictMode));
@@ -327,7 +346,16 @@
       $('#homeTimerLabel').textContent = 'Timer'; $('#homeTimerDigits').textContent = formatClock(state.timerMinutes * 60);
       ring.style.strokeDashoffset = '0';
     }
-    $$('#presetRow .chip').forEach((c) => c.classList.toggle('active', Number(c.dataset.mins) === state.timerMinutes));
+    const presetMins = [15, 25, 45, 60, 90];
+    const isCustom = !presetMins.includes(state.timerMinutes);
+    $$('#presetRow .chip[data-mins]').forEach((c) => c.classList.toggle('active', Number(c.dataset.mins) === state.timerMinutes));
+    const customBtn = $('#customTimerBtn');
+    if (customBtn) {
+      customBtn.classList.toggle('active', isCustom);
+      customBtn.textContent = isCustom ? `${state.timerMinutes}m` : 'Custom';
+    }
+    const homeGoalText = $('#homeGoalText');
+    if (homeGoalText) homeGoalText.textContent = `Goal: ${formatHoursMins(state.dailyGoalMins)}`;
     $$('#pomoPresetRow .chip').forEach((c) => c.classList.toggle('active', Number(c.dataset.pomo.split(',')[0]) === state.pomoWork));
     const blockedApps = state.apps.filter((a) => a.blocked).length;
     const feeds = (state.guards.blockReels || state.guards.blockShorts) ? 'Reels & Shorts' : 'Feeds open';
@@ -335,7 +363,21 @@
   }
 
   $$('.seg-btn').forEach((b) => b.addEventListener('click', () => { patchProfile({ mode: b.dataset.mode }); renderHome(); }));
-  $$('#presetRow .chip').forEach((c) => c.addEventListener('click', () => { patchProfile({ timerMinutes: Number(c.dataset.mins) }); renderHome(); }));
+  $$('#presetRow .chip[data-mins]').forEach((c) => c.addEventListener('click', () => { patchProfile({ timerMinutes: Number(c.dataset.mins) }); renderHome(); }));
+  const customTimerBtn = $('#customTimerBtn');
+  if (customTimerBtn) {
+    customTimerBtn.addEventListener('click', () => {
+      openSheet(`<div class="sheet-handle"></div><div class="sheet-header"><h3>Custom Focus Time</h3><button class="btn-sm" data-close-sheet>Close</button></div><div style="text-align:center;font-family:var(--font-display);font-size:34px;font-weight:700;color:var(--brand);" class="tabular" id="customTimerPreview">${state.timerMinutes}m</div><input type="range" id="customTimerRange" min="5" max="240" step="5" value="${state.timerMinutes}" /><button class="btn-primary" id="saveCustomTimerBtn" style="min-height:46px;">Set Focus Time</button>`);
+      $('#customTimerRange').addEventListener('input', (e) => { $('#customTimerPreview').textContent = `${e.target.value}m`; });
+      $('#saveCustomTimerBtn').addEventListener('click', () => {
+        const m = Number($('#customTimerRange').value);
+        patchProfile({ timerMinutes: m });
+        renderHome();
+        closeSheet();
+        showToast(`Focus timer set: ${m}m`);
+      });
+    });
+  }
   $$('#pomoPresetRow .chip').forEach((c) => c.addEventListener('click', () => {
     const [w, s, l] = c.dataset.pomo.split(',').map(Number);
     patchProfile({ pomoWork: w, pomoShort: s, pomoLong: l, pomoRound: 1, pomoPhase: 'focus' });
@@ -414,6 +456,9 @@
     clearInterval(session.intervalId); clearInterval(session.cooldownTimerId);
     session.active = false;
     $('#activeOverlay').classList.remove('open'); $('#activeOverlay').setAttribute('aria-hidden', 'true');
+    if (window.FocusGuardNative && window.FocusGuardNative.stopFocusService) {
+      try { window.FocusGuardNative.stopFocusService(); } catch {}
+    }
     logSession(completed);
     renderHome();
   }
@@ -438,7 +483,8 @@
   }
 
   $('#startFocusBtn').addEventListener('click', startFocusSession);
-  $('#activeAudioBtn').addEventListener('click', openSoundsSheet);
+  const activeAudioBtn = $('#activeAudioBtn');
+  if (activeAudioBtn) activeAudioBtn.addEventListener('click', openSoundsSheet);
   $('#stopFocusBtn').addEventListener('click', () => {
     if (!state.strictMode) {
       openSheet(`
@@ -515,7 +561,8 @@
       AudioEngine.play(btn.dataset.soundId); openSoundsSheet();
     }));
   }
-  $('#openSoundsBtn').addEventListener('click', openSoundsSheet);
+  const openSoundsBtn = $('#openSoundsBtn');
+  if (openSoundsBtn) openSoundsBtn.addEventListener('click', openSoundsSheet);
 
   $('#openThemesBtn').addEventListener('click', () => {
     const cards = THEMES.map((t) => `<button class="theme-card ${state.theme === t.id ? 'active' : ''}" data-pick-theme="${t.id}"><div class="theme-swatch" style="background:${t.bg};"></div><div style="font-size:13px;font-weight:600;">${t.name}</div></button>`).join('');
@@ -526,14 +573,9 @@
   // ===================== GUARD TAB =====================
   function renderGuard() {
     $$('[data-guard-toggle]').forEach((sw) => sw.classList.toggle('on', Boolean(state.guards[sw.dataset.guardToggle])));
-    $('#ytChannelsList').innerHTML = state.ytChannels.map((ch) => `<span class="tag-chip">${escapeHtml(ch)} <button data-rm-ch="${escapeHtml(ch)}">×</button></span>`).join('');
-    $$('[data-rm-ch]').forEach((b) => b.addEventListener('click', async () => {
-      const ch = b.dataset.rmCh;
-      state.ytChannels = state.ytChannels.filter((c) => c !== ch); saveCache(); renderGuard();
-      try { await API.removeChannel(ch); } catch {}
-    }));
 
-    $('#blockedAppsList').innerHTML = state.apps.map((app, i) => `
+    const guardableApps = state.apps.filter((app) => !app.alwaysAllowed);
+    $('#blockedAppsList').innerHTML = guardableApps.map((app, i) => `
       ${i > 0 ? '<div class="divider"></div>' : ''}
       <div class="card-row">
         <div style="display:flex;align-items:center;gap:11px;min-width:0;">
@@ -595,13 +637,6 @@
     try { await API.updateGuardToggles({ [k]: state.guards[k] }); } catch {}
   }));
 
-  $('#addChannelForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const v = $('#channelInput').value.trim(); if (!v) return;
-    if (!state.ytChannels.includes(v)) state.ytChannels.push(v);
-    $('#channelInput').value = ''; saveCache(); renderGuard(); showToast(`Whitelisted ${v}`);
-    try { await API.addChannel(v); } catch {}
-  });
   $('#addSiteForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const v = $('#siteInput').value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
@@ -720,13 +755,23 @@
       guardTopBtn.style.display = 'none';
     }
 
-    $('#usageAppsList').innerHTML = u.apps.map((a) => {
-      const fillPct = a.category === 'productive' ? Math.min(100, Math.round((a.used / Math.max(60, u.totalScreenMins)) * 100)) : Math.min(100, a.pctOfLimit);
+    const topDistracting = u.apps
+      .filter((a) => !a.alwaysAllowed && a.used > 0 && (a.category === 'distracting' || a.category === 'mixed'))
+      .sort((a, b) => {
+        if (a.category !== b.category) return a.category === 'distracting' ? -1 : 1;
+        return (Number(b.used) || 0) - (Number(a.used) || 0);
+      })
+      .slice(0, 5);
+
+    $('#usageAppsList').innerHTML = topDistracting.length
+      ? topDistracting.map((a, idx) => {
+      const fillPct = Math.min(100, a.pctOfLimit);
       const fillCls = a.isOverLimit ? 'over' : a.category;
       return `
         <div class="usage-row ${a.isOverLimit ? 'over' : ''}">
           <div class="card-row" style="gap:8px;">
             <div style="display:flex;align-items:center;gap:9px;min-width:0;">
+              <span style="font-size:12px;font-weight:700;color:var(--brand);min-width:20px;">#${idx + 1}</span>
               <span style="font-size:19px;">${a.icon || '📱'}</span>
               <div style="min-width:0;">
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -743,12 +788,12 @@
           </div>
           <div class="usage-track"><div class="usage-fill ${fillCls}" style="width:${fillPct}%;"></div></div>
           <div style="display:flex;justify-content:flex-end;gap:6px;">
-            <button class="btn-sm" data-log-10="${a.id}" style="font-size:11px;padding:4px 9px;">+10m</button>
             <button class="btn-sm ${a.blocked ? 'brand' : 'danger'}" data-quick-block="${a.id}" style="font-size:11px;padding:4px 9px;">${a.blocked ? 'Guarded' : 'Block'}</button>
           </div>
         </div>
       `;
-    }).join('');
+    }).join('')
+      : '<div class="card"><p class="card-sub" style="margin:0;">No distracting app usage detected today yet. Grant Usage Access in Settings to analyze your phone usage.</p></div>';
 
     $$('[data-log-10]').forEach((b) => b.addEventListener('click', async () => {
       const id = b.dataset.log10;
@@ -963,9 +1008,11 @@
       }
       const sm = {}; let tot = 0;
       state.sessions.forEach((s) => { sm[s.subject] = (sm[s.subject] || 0) + s.mins; tot += s.mins; });
+      const liveBlocked = Number(state.blockedCount) || 0;
+      const liveSaved = state.sessions.reduce((sum, s) => sum + Math.round((Number(s.mins) || 0) * 0.45), 0) + (liveBlocked * 5);
       stats = {
         todayMins, dailyGoalMins: state.dailyGoalMins, goalPct: Math.min(100, Math.round((todayMins / state.dailyGoalMins) * 100)),
-        blockedCount: state.blockedCount, savedMinutes: state.savedMinutes, sessionCount: state.sessions.length,
+        blockedCount: liveBlocked, savedMinutes: liveSaved, sessionCount: state.sessions.length,
         weekTotalMins: wt, weekly,
         subjects: Object.entries(sm).map(([subject, mins]) => ({ subject, mins, pct: tot ? Math.round((mins / tot) * 100) : 0 })).sort((a, b) => b.mins - a.mins)
       };
@@ -1004,31 +1051,39 @@
     }));
   }
 
-  $('#editGoalBtn').addEventListener('click', () => {
+  function openDailyGoalSheet() {
     openSheet(`<div class="sheet-handle"></div><div class="sheet-header"><h3>Daily Focus Goal</h3><button class="btn-sm" data-close-sheet>Close</button></div><div style="text-align:center;font-family:var(--font-display);font-size:34px;font-weight:700;color:var(--brand);" class="tabular" id="goalPreview">${formatHoursMins(state.dailyGoalMins)}</div><input type="range" id="goalRange" min="60" max="600" step="30" value="${state.dailyGoalMins}" /><button class="btn-primary" id="saveGoalBtn" style="min-height:46px;">Save Goal</button>`);
     $('#goalRange').addEventListener('input', (e) => { $('#goalPreview').textContent = formatHoursMins(Number(e.target.value)); });
     $('#saveGoalBtn').addEventListener('click', async () => {
       const g = Number($('#goalRange').value);
       await patchProfile({ dailyGoalMins: g });
-      serverStats = null; renderStats(); closeSheet(); showToast(`Goal: ${formatHoursMins(g)}`);
+      serverStats = null; renderHome(); renderStats(); closeSheet(); showToast(`Goal: ${formatHoursMins(g)}`);
     });
-  });
+  }
+  $('#editGoalBtn').addEventListener('click', openDailyGoalSheet);
+  const homeGoalBtn = $('#homeGoalBtn');
+  if (homeGoalBtn) homeGoalBtn.addEventListener('click', openDailyGoalSheet);
 
   // ===================== SETTINGS TAB =====================
   function renderSettings() {
     $$('#strictRuleChips .chip').forEach((c) => c.classList.toggle('active', c.dataset.rule === state.strictRule));
-    $('#apiUrlInput').value = CFG.API_BASE_URL;
-    $('#deviceIdLabel').textContent = API.getDeviceId();
+    const apiInput = $('#apiUrlInput');
+    if (apiInput) apiInput.value = CFG.API_BASE_URL;
+    const devLbl = $('#deviceIdLabel');
+    if (devLbl) devLbl.textContent = API.getDeviceId();
   }
   $$('#strictRuleChips .chip').forEach((chip) => chip.addEventListener('click', () => {
     patchProfile({ strictRule: chip.dataset.rule }); renderSettings(); showToast(`Exit rule: ${chip.textContent}`);
   }));
-  $('#apiUrlForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const updated = CFG.setApiUrl($('#apiUrlInput').value);
-    showToast(`API set: ${updated}`);
-    await syncProfileFromServer();
-  });
+  const apiForm = $('#apiUrlForm');
+  if (apiForm) {
+    apiForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const updated = CFG.setApiUrl($('#apiUrlInput').value);
+      showToast(`API set: ${updated}`);
+      await syncProfileFromServer();
+    });
+  }
 
   $('#exportDataBtn').addEventListener('click', async () => {
     let payload = state;
@@ -1065,10 +1120,37 @@
       openSheet(`<div class="sheet-handle"></div><div class="sheet-header"><h3>Install on Your Phone</h3><button class="btn-sm" data-close-sheet>Got it</button></div><p class="card-sub" style="font-size:13.5px;line-height:1.55;"><strong>Android (Chrome):</strong> Tap <strong>⋮</strong> → <strong>Add to Home screen</strong>.<br/><br/><strong>iPhone (Safari):</strong> Tap <strong>Share</strong> → <strong>Add to Home Screen</strong>.<br/><br/>100% free &amp; works offline.</p>`);
     }
   }
-  $('#desktopInstallBtn').addEventListener('click', triggerInstall);
-  $('#settingsInstallBtn').addEventListener('click', triggerInstall);
+  const desktopInstallBtn = $('#desktopInstallBtn');
+  if (desktopInstallBtn) desktopInstallBtn.addEventListener('click', triggerInstall);
+  const settingsInstallBtn = $('#settingsInstallBtn');
+  if (settingsInstallBtn) settingsInstallBtn.addEventListener('click', triggerInstall);
 
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+
+  window.addEventListener('fg:apps-updated', () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.apps)) state.apps = parsed.apps;
+      }
+      renderGuard();
+      renderHome();
+    } catch {}
+  });
+
+  window.addEventListener('fg:usage-updated', () => {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.apps)) state.apps = parsed.apps;
+        if (typeof parsed.blockedCount === 'number') state.blockedCount = parsed.blockedCount;
+        if (typeof parsed.phoneUnlocks === 'number') state.phoneUnlocks = parsed.phoneUnlocks;
+      }
+      if ($('#screen-stats').classList.contains('active')) renderStats();
+    } catch {}
+  });
 
   // Initial render (instant from cache, then live-sync from backend)
   renderHome(); renderGuard(); renderStats(); renderSettings(); AudioEngine.updateWaveUI();

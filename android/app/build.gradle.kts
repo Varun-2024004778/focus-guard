@@ -33,6 +33,14 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+
+    applicationVariants.all {
+        val variantName = name
+        outputs.all {
+            val output = this as com.android.build.gradle.internal.api.BaseVariantOutputImpl
+            output.outputFileName = if (variantName == "debug") "focus-guard.apk" else "focus-guard-$variantName.apk"
+        }
+    }
 }
 
 dependencies {

@@ -73,15 +73,15 @@ try {
   assert.strictEqual(be.status, 200);
 
   // 5. Phone usage tracking & distraction detection
+  const uLog = call('POST', '/api/usage/log', { name: 'Netflix', mins: 45, opens: 5 });
+  assert.strictEqual(uLog.status, 201);
+  assert.strictEqual(uLog.data.app.category, 'distracting');
+
   const u0 = call('GET', '/api/usage');
   assert.strictEqual(u0.status, 200);
   assert.ok(u0.data.totalScreenMins > 0);
   assert.ok(u0.data.topDistraction);
   assert.ok(u0.data.verdict.includes(u0.data.topDistraction.name));
-
-  const uLog = call('POST', '/api/usage/log', { name: 'Netflix', mins: 45, opens: 5 });
-  assert.strictEqual(uLog.status, 201);
-  assert.strictEqual(uLog.data.app.category, 'distracting');
 
   const uSync = call('POST', '/api/usage/sync', { phoneUnlocks: 42, apps: [{ id: 'bgmi', name: 'BGMI', used: 90, opens: 6 }] });
   assert.strictEqual(uSync.status, 200);
@@ -93,6 +93,8 @@ try {
   assert.strictEqual(uCat.data.app.blocked, true);
 
   // 6. 30-day study record & target tracking
+  const s30 = call('POST', '/api/sessions', { subject: 'Study', mins: 60, mode: 'timer' });
+  assert.strictEqual(s30.status, 201);
   const h30 = call('GET', '/api/history/30d');
   assert.strictEqual(h30.status, 200);
   assert.strictEqual(h30.data.days.length, 30);

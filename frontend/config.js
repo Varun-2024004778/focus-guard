@@ -2,9 +2,11 @@
 (function () {
   const saved = localStorage.getItem('focus_guard_api_url');
   const host = window.location.hostname;
+  const port = window.location.port;
+  const isLocal = host === 'localhost' || host === '127.0.0.1';
   const inferred =
-    host && host !== 'localhost' && host !== '127.0.0.1' && window.location.protocol.startsWith('http')
-      ? `${window.location.protocol}//${host}:4000/api`
+    !isLocal && window.location.protocol.startsWith('http')
+      ? (port === '3000' ? `${window.location.protocol}//${host}:4000/api` : `${window.location.origin}/api`)
       : 'http://localhost:4000/api';
 
   window.FOCUS_GUARD_CONFIG = {

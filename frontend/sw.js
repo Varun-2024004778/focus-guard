@@ -1,4 +1,4 @@
-const CACHE_NAME = 'focus-guard-fe-v5';
+const CACHE_NAME = 'focus-guard-fe-v10';
 const ASSETS = [
   './',
   './index.html',
@@ -29,8 +29,8 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
-  // Never cache REST API calls
-  if (event.request.url.includes('/api/')) return;
+  // Never cache REST API calls or APK downloads
+  if (event.request.url.includes('/api/') || event.request.url.endsWith('.apk')) return;
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;

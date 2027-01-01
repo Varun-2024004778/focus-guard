@@ -1,229 +1,8 @@
 {
   "version": 1,
   "users": {
-    "dev_a9koi4ih_myburpow": {
-      "deviceId": "dev_a9koi4ih_myburpow",
-      "displayName": "You",
-      "emoji": "🛡️",
-      "mode": "pomodoro",
-      "timerMinutes": 25,
-      "pomoWork": 25,
-      "pomoShort": 5,
-      "pomoLong": 15,
-      "pomoRound": 1,
-      "pomoPhase": "focus",
-      "subject": "Study",
-      "subjects": [
-        "Study",
-        "Physics",
-        "Maths",
-        "Coding",
-        "Reading",
-        "Writing",
-        "Exam Prep"
-      ],
-      "strictMode": true,
-      "strictRule": "cooldown",
-      "theme": "midnight",
-      "sound": "none",
-      "soundVolume": 0.45,
-      "dailyGoalMins": 240,
-      "streak": 12,
-      "blockedCount": 14,
-      "savedMinutes": 130,
-      "activeRoom": "Entrance Exams",
-      "joinedRooms": [
-        "Entrance Exams",
-        "University",
-        "Coding",
-        "JEE / NEET"
-      ],
-      "guards": {
-        "blockReels": true,
-        "blockShorts": true,
-        "blockTikTok": true,
-        "ytBlockShorts": true,
-        "ytBlockHome": true,
-        "ytOnlyStudy": true,
-        "blockAdult": true
-      },
-      "ytChannels": [
-        "Khan Academy",
-        "MIT OCW",
-        "3Blue1Brown",
-        "FreeCodeCamp"
-      ],
-      "blockedSites": [
-        "instagram.com",
-        "x.com",
-        "tiktok.com"
-      ],
-      "apps": [
-        {
-          "id": "instagram",
-          "name": "Instagram",
-          "icon": "📸",
-          "blocked": true,
-          "limit": 30,
-          "used": 24,
-          "domain": "instagram.com"
-        },
-        {
-          "id": "youtube",
-          "name": "YouTube",
-          "icon": "▶️",
-          "blocked": true,
-          "limit": 45,
-          "used": 38,
-          "domain": "youtube.com"
-        },
-        {
-          "id": "tiktok",
-          "name": "TikTok",
-          "icon": "🎵",
-          "blocked": true,
-          "limit": 20,
-          "used": 18,
-          "domain": "tiktok.com"
-        },
-        {
-          "id": "snapchat",
-          "name": "Snapchat",
-          "icon": "👻",
-          "blocked": true,
-          "limit": 15,
-          "used": 6,
-          "domain": "snapchat.com"
-        },
-        {
-          "id": "x",
-          "name": "X (Twitter)",
-          "icon": "𝕏",
-          "blocked": false,
-          "limit": 20,
-          "used": 9,
-          "domain": "x.com"
-        },
-        {
-          "id": "reddit",
-          "name": "Reddit",
-          "icon": "👽",
-          "blocked": false,
-          "limit": 25,
-          "used": 12,
-          "domain": "reddit.com"
-        }
-      ],
-      "schedules": [
-        {
-          "id": "s1",
-          "name": "Morning Study",
-          "time": "06:00 – 09:00",
-          "days": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
-          ],
-          "enabled": true,
-          "strict": true
-        },
-        {
-          "id": "s2",
-          "name": "Deep Work Block",
-          "time": "14:00 – 17:00",
-          "days": [
-            1,
-            2,
-            3,
-            4,
-            5
-          ],
-          "enabled": true,
-          "strict": false
-        },
-        {
-          "id": "s3",
-          "name": "Sleep Guard",
-          "time": "23:00 – 06:00",
-          "days": [
-            0,
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
-          ],
-          "enabled": true,
-          "strict": true
-        }
-      ],
-      "sessions": [
-        {
-          "id": "seed1",
-          "subject": "Physics",
-          "mins": 45,
-          "date": "2026-12-31T17:43:39.273Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed2",
-          "subject": "Maths",
-          "mins": 50,
-          "date": "2026-12-31T17:43:39.273Z",
-          "mode": "pomodoro"
-        },
-        {
-          "id": "seed3",
-          "subject": "Study",
-          "mins": 60,
-          "date": "2026-12-30T17:43:39.273Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed4",
-          "subject": "Coding",
-          "mins": 75,
-          "date": "2026-12-29T17:43:39.273Z",
-          "mode": "pomodoro"
-        },
-        {
-          "id": "seed5",
-          "subject": "Reading",
-          "mins": 40,
-          "date": "2026-12-28T17:43:39.273Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed6",
-          "subject": "Maths",
-          "mins": 90,
-          "date": "2026-12-27T17:43:39.273Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed7",
-          "subject": "Physics",
-          "mins": 55,
-          "date": "2026-12-26T17:43:39.273Z",
-          "mode": "pomodoro"
-        },
-        {
-          "id": "seed8",
-          "subject": "Study",
-          "mins": 35,
-          "date": "2026-12-25T17:43:39.273Z",
-          "mode": "stopwatch"
-        }
-      ],
-      "createdAt": "2026-12-31T17:43:39.273Z",
-      "updatedAt": "2026-12-31T17:56:22.998Z"
-    },
-    "dev_8qv3j6w1_mybus0r1": {
-      "deviceId": "dev_8qv3j6w1_mybus0r1",
+    "dev_xj5r77zb_mycuosmt": {
+      "deviceId": "dev_xj5r77zb_mycuosmt",
       "displayName": "You",
       "emoji": "🛡️",
       "mode": "timer",
@@ -249,16 +28,224 @@
       "sound": "none",
       "soundVolume": 0.45,
       "dailyGoalMins": 240,
-      "streak": 12,
-      "blockedCount": 14,
-      "savedMinutes": 130,
-      "activeRoom": "Entrance Exams",
-      "joinedRooms": [
-        "Entrance Exams",
-        "University",
-        "Coding",
-        "JEE / NEET"
-      ],
+      "studyDaysTarget": 25,
+      "streak": 0,
+      "blockedCount": 0,
+      "savedMinutes": 0,
+      "phoneUnlocks": 0,
+      "restDates": [],
+      "dailyRecords": {
+        "2026-12-03": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-04": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-05": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-06": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-07": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-08": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-09": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-10": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-11": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-12": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-13": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-14": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-15": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-16": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-17": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-18": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-19": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-20": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-21": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-22": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-23": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-24": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-25": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-26": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-27": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-28": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-29": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-30": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2026-12-31": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        },
+        "2027-01-01": {
+          "focusMins": 0,
+          "goalMins": 240,
+          "sessionsCount": 0,
+          "blockedCount": 0,
+          "status": "missed"
+        }
+      },
       "guards": {
         "blockReels": true,
         "blockShorts": true,
@@ -284,55 +271,100 @@
           "id": "instagram",
           "name": "Instagram",
           "icon": "📸",
+          "category": "distracting",
           "blocked": true,
           "limit": 30,
-          "used": 24,
+          "used": 0,
+          "opens": 0,
           "domain": "instagram.com"
         },
         {
           "id": "youtube",
           "name": "YouTube",
           "icon": "▶️",
+          "category": "mixed",
           "blocked": true,
           "limit": 45,
-          "used": 38,
+          "used": 0,
+          "opens": 0,
           "domain": "youtube.com"
         },
         {
           "id": "tiktok",
           "name": "TikTok",
           "icon": "🎵",
+          "category": "distracting",
           "blocked": true,
           "limit": 20,
-          "used": 18,
+          "used": 0,
+          "opens": 0,
           "domain": "tiktok.com"
         },
         {
           "id": "snapchat",
           "name": "Snapchat",
           "icon": "👻",
+          "category": "distracting",
           "blocked": true,
           "limit": 15,
-          "used": 6,
+          "used": 0,
+          "opens": 0,
           "domain": "snapchat.com"
         },
         {
           "id": "x",
           "name": "X (Twitter)",
           "icon": "𝕏",
+          "category": "distracting",
           "blocked": false,
           "limit": 20,
-          "used": 9,
+          "used": 0,
+          "opens": 0,
           "domain": "x.com"
         },
         {
           "id": "reddit",
           "name": "Reddit",
           "icon": "👽",
+          "category": "distracting",
           "blocked": false,
           "limit": 25,
-          "used": 12,
+          "used": 0,
+          "opens": 0,
           "domain": "reddit.com"
+        },
+        {
+          "id": "whatsapp",
+          "name": "WhatsApp",
+          "icon": "💬",
+          "category": "mixed",
+          "blocked": false,
+          "limit": 40,
+          "used": 0,
+          "opens": 0,
+          "domain": "web.whatsapp.com"
+        },
+        {
+          "id": "notion",
+          "name": "Notion",
+          "icon": "📝",
+          "category": "productive",
+          "blocked": false,
+          "limit": 180,
+          "used": 0,
+          "opens": 0,
+          "domain": "notion.so"
+        },
+        {
+          "id": "docs",
+          "name": "Study PDFs",
+          "icon": "📚",
+          "category": "productive",
+          "blocked": false,
+          "limit": 240,
+          "used": 0,
+          "opens": 0,
+          "domain": "scholar.google.com"
         }
       ],
       "schedules": [
@@ -382,860 +414,9 @@
           "strict": true
         }
       ],
-      "sessions": [
-        {
-          "id": "seed1",
-          "subject": "Physics",
-          "mins": 45,
-          "date": "2026-12-31T17:43:53.296Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed2",
-          "subject": "Maths",
-          "mins": 50,
-          "date": "2026-12-31T17:43:53.296Z",
-          "mode": "pomodoro"
-        },
-        {
-          "id": "seed3",
-          "subject": "Study",
-          "mins": 60,
-          "date": "2026-12-30T17:43:53.296Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed4",
-          "subject": "Coding",
-          "mins": 75,
-          "date": "2026-12-29T17:43:53.296Z",
-          "mode": "pomodoro"
-        },
-        {
-          "id": "seed5",
-          "subject": "Reading",
-          "mins": 40,
-          "date": "2026-12-28T17:43:53.296Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed6",
-          "subject": "Maths",
-          "mins": 90,
-          "date": "2026-12-27T17:43:53.296Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed7",
-          "subject": "Physics",
-          "mins": 55,
-          "date": "2026-12-26T17:43:53.296Z",
-          "mode": "pomodoro"
-        },
-        {
-          "id": "seed8",
-          "subject": "Study",
-          "mins": 35,
-          "date": "2026-12-25T17:43:53.296Z",
-          "mode": "stopwatch"
-        }
-      ],
-      "createdAt": "2026-12-31T17:43:53.296Z",
-      "updatedAt": "2026-12-31T17:43:53.296Z"
-    },
-    "default-device": {
-      "deviceId": "default-device",
-      "displayName": "You",
-      "emoji": "🛡️",
-      "mode": "timer",
-      "timerMinutes": 25,
-      "pomoWork": 25,
-      "pomoShort": 5,
-      "pomoLong": 15,
-      "pomoRound": 1,
-      "pomoPhase": "focus",
-      "subject": "Study",
-      "subjects": [
-        "Study",
-        "Physics",
-        "Maths",
-        "Coding",
-        "Reading",
-        "Writing",
-        "Exam Prep"
-      ],
-      "strictMode": true,
-      "strictRule": "cooldown",
-      "theme": "emerald",
-      "sound": "none",
-      "soundVolume": 0.45,
-      "dailyGoalMins": 240,
-      "streak": 12,
-      "blockedCount": 14,
-      "savedMinutes": 130,
-      "activeRoom": "Entrance Exams",
-      "joinedRooms": [
-        "Entrance Exams",
-        "University",
-        "Coding",
-        "JEE / NEET"
-      ],
-      "guards": {
-        "blockReels": true,
-        "blockShorts": true,
-        "blockTikTok": true,
-        "ytBlockShorts": true,
-        "ytBlockHome": true,
-        "ytOnlyStudy": true,
-        "blockAdult": true
-      },
-      "ytChannels": [
-        "Khan Academy",
-        "MIT OCW",
-        "3Blue1Brown",
-        "FreeCodeCamp"
-      ],
-      "blockedSites": [
-        "instagram.com",
-        "x.com",
-        "tiktok.com"
-      ],
-      "apps": [
-        {
-          "id": "instagram",
-          "name": "Instagram",
-          "icon": "📸",
-          "blocked": true,
-          "limit": 30,
-          "used": 24,
-          "domain": "instagram.com"
-        },
-        {
-          "id": "youtube",
-          "name": "YouTube",
-          "icon": "▶️",
-          "blocked": true,
-          "limit": 45,
-          "used": 38,
-          "domain": "youtube.com"
-        },
-        {
-          "id": "tiktok",
-          "name": "TikTok",
-          "icon": "🎵",
-          "blocked": true,
-          "limit": 20,
-          "used": 18,
-          "domain": "tiktok.com"
-        },
-        {
-          "id": "snapchat",
-          "name": "Snapchat",
-          "icon": "👻",
-          "blocked": true,
-          "limit": 15,
-          "used": 6,
-          "domain": "snapchat.com"
-        },
-        {
-          "id": "x",
-          "name": "X (Twitter)",
-          "icon": "𝕏",
-          "blocked": false,
-          "limit": 20,
-          "used": 9,
-          "domain": "x.com"
-        },
-        {
-          "id": "reddit",
-          "name": "Reddit",
-          "icon": "👽",
-          "blocked": false,
-          "limit": 25,
-          "used": 12,
-          "domain": "reddit.com"
-        }
-      ],
-      "schedules": [
-        {
-          "id": "s1",
-          "name": "Morning Study",
-          "time": "06:00 – 09:00",
-          "days": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
-          ],
-          "enabled": true,
-          "strict": true
-        },
-        {
-          "id": "s2",
-          "name": "Deep Work Block",
-          "time": "14:00 – 17:00",
-          "days": [
-            1,
-            2,
-            3,
-            4,
-            5
-          ],
-          "enabled": true,
-          "strict": false
-        },
-        {
-          "id": "s3",
-          "name": "Sleep Guard",
-          "time": "23:00 – 06:00",
-          "days": [
-            0,
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
-          ],
-          "enabled": true,
-          "strict": true
-        }
-      ],
-      "sessions": [
-        {
-          "id": "seed1",
-          "subject": "Physics",
-          "mins": 45,
-          "date": "2026-12-31T17:46:38.743Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed2",
-          "subject": "Maths",
-          "mins": 50,
-          "date": "2026-12-31T17:46:38.743Z",
-          "mode": "pomodoro"
-        },
-        {
-          "id": "seed3",
-          "subject": "Study",
-          "mins": 60,
-          "date": "2026-12-30T17:46:38.743Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed4",
-          "subject": "Coding",
-          "mins": 75,
-          "date": "2026-12-29T17:46:38.743Z",
-          "mode": "pomodoro"
-        },
-        {
-          "id": "seed5",
-          "subject": "Reading",
-          "mins": 40,
-          "date": "2026-12-28T17:46:38.743Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed6",
-          "subject": "Maths",
-          "mins": 90,
-          "date": "2026-12-27T17:46:38.743Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed7",
-          "subject": "Physics",
-          "mins": 55,
-          "date": "2026-12-26T17:46:38.743Z",
-          "mode": "pomodoro"
-        },
-        {
-          "id": "seed8",
-          "subject": "Study",
-          "mins": 35,
-          "date": "2026-12-25T17:46:38.743Z",
-          "mode": "stopwatch"
-        }
-      ],
-      "createdAt": "2026-12-31T17:46:38.743Z",
-      "updatedAt": "2026-12-31T17:46:38.743Z"
-    },
-    "dev_divgv5b7_mybuwtor": {
-      "deviceId": "dev_divgv5b7_mybuwtor",
-      "displayName": "You",
-      "emoji": "🛡️",
-      "mode": "timer",
-      "timerMinutes": 25,
-      "pomoWork": 25,
-      "pomoShort": 5,
-      "pomoLong": 15,
-      "pomoRound": 1,
-      "pomoPhase": "focus",
-      "subject": "Study",
-      "subjects": [
-        "Study",
-        "Physics",
-        "Maths",
-        "Coding",
-        "Reading",
-        "Writing",
-        "Exam Prep"
-      ],
-      "strictMode": true,
-      "strictRule": "cooldown",
-      "theme": "emerald",
-      "sound": "none",
-      "soundVolume": 0.45,
-      "dailyGoalMins": 240,
-      "streak": 12,
-      "blockedCount": 14,
-      "savedMinutes": 131,
-      "activeRoom": "Entrance Exams",
-      "joinedRooms": [
-        "Entrance Exams",
-        "University",
-        "Coding",
-        "JEE / NEET"
-      ],
-      "guards": {
-        "blockReels": true,
-        "blockShorts": true,
-        "blockTikTok": true,
-        "ytBlockShorts": true,
-        "ytBlockHome": true,
-        "ytOnlyStudy": true,
-        "blockAdult": true
-      },
-      "ytChannels": [
-        "Khan Academy",
-        "MIT OCW",
-        "3Blue1Brown",
-        "FreeCodeCamp"
-      ],
-      "blockedSites": [
-        "instagram.com",
-        "x.com",
-        "tiktok.com"
-      ],
-      "apps": [
-        {
-          "id": "instagram",
-          "name": "Instagram",
-          "icon": "📸",
-          "blocked": true,
-          "limit": 30,
-          "used": 24,
-          "domain": "instagram.com"
-        },
-        {
-          "id": "youtube",
-          "name": "YouTube",
-          "icon": "▶️",
-          "blocked": true,
-          "limit": 45,
-          "used": 38,
-          "domain": "youtube.com"
-        },
-        {
-          "id": "tiktok",
-          "name": "TikTok",
-          "icon": "🎵",
-          "blocked": true,
-          "limit": 20,
-          "used": 18,
-          "domain": "tiktok.com"
-        },
-        {
-          "id": "snapchat",
-          "name": "Snapchat",
-          "icon": "👻",
-          "blocked": true,
-          "limit": 15,
-          "used": 6,
-          "domain": "snapchat.com"
-        },
-        {
-          "id": "x",
-          "name": "X (Twitter)",
-          "icon": "𝕏",
-          "blocked": false,
-          "limit": 20,
-          "used": 9,
-          "domain": "x.com"
-        },
-        {
-          "id": "reddit",
-          "name": "Reddit",
-          "icon": "👽",
-          "blocked": false,
-          "limit": 25,
-          "used": 12,
-          "domain": "reddit.com"
-        }
-      ],
-      "schedules": [
-        {
-          "id": "s1",
-          "name": "Morning Study",
-          "time": "06:00 – 09:00",
-          "days": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
-          ],
-          "enabled": true,
-          "strict": true
-        },
-        {
-          "id": "s2",
-          "name": "Deep Work Block",
-          "time": "14:00 – 17:00",
-          "days": [
-            1,
-            2,
-            3,
-            4,
-            5
-          ],
-          "enabled": true,
-          "strict": false
-        },
-        {
-          "id": "s3",
-          "name": "Sleep Guard",
-          "time": "23:00 – 06:00",
-          "days": [
-            0,
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
-          ],
-          "enabled": true,
-          "strict": true
-        }
-      ],
-      "sessions": [
-        {
-          "id": "s_1798739536121_wyzx",
-          "subject": "Study",
-          "mins": 2,
-          "date": "2026-12-31T17:52:16.121Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed1",
-          "subject": "Physics",
-          "mins": 45,
-          "date": "2026-12-31T17:47:39.558Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed2",
-          "subject": "Maths",
-          "mins": 50,
-          "date": "2026-12-31T17:47:39.558Z",
-          "mode": "pomodoro"
-        },
-        {
-          "id": "seed3",
-          "subject": "Study",
-          "mins": 60,
-          "date": "2026-12-30T17:47:39.558Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed4",
-          "subject": "Coding",
-          "mins": 75,
-          "date": "2026-12-29T17:47:39.558Z",
-          "mode": "pomodoro"
-        },
-        {
-          "id": "seed5",
-          "subject": "Reading",
-          "mins": 40,
-          "date": "2026-12-28T17:47:39.558Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed6",
-          "subject": "Maths",
-          "mins": 90,
-          "date": "2026-12-27T17:47:39.558Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed7",
-          "subject": "Physics",
-          "mins": 55,
-          "date": "2026-12-26T17:47:39.558Z",
-          "mode": "pomodoro"
-        },
-        {
-          "id": "seed8",
-          "subject": "Study",
-          "mins": 35,
-          "date": "2026-12-25T17:47:39.558Z",
-          "mode": "stopwatch"
-        }
-      ],
-      "createdAt": "2026-12-31T17:47:39.558Z",
-      "updatedAt": "2026-12-31T17:52:16.121Z"
-    },
-    "dev_901hq1ni_mybv47ck": {
-      "deviceId": "dev_901hq1ni_mybv47ck",
-      "displayName": "You",
-      "emoji": "🛡️",
-      "mode": "timer",
-      "timerMinutes": 25,
-      "pomoWork": 25,
-      "pomoShort": 5,
-      "pomoLong": 15,
-      "pomoRound": 1,
-      "pomoPhase": "focus",
-      "subject": "Study",
-      "subjects": [
-        "Study",
-        "Physics",
-        "Maths",
-        "Coding",
-        "Reading",
-        "Writing",
-        "Exam Prep"
-      ],
-      "strictMode": true,
-      "strictRule": "cooldown",
-      "theme": "emerald",
-      "sound": "none",
-      "soundVolume": 0.45,
-      "dailyGoalMins": 240,
-      "streak": 12,
-      "blockedCount": 14,
-      "savedMinutes": 130,
-      "guards": {
-        "blockReels": true,
-        "blockShorts": true,
-        "blockTikTok": true,
-        "ytBlockShorts": true,
-        "ytBlockHome": true,
-        "ytOnlyStudy": true,
-        "blockAdult": true
-      },
-      "ytChannels": [
-        "Khan Academy",
-        "MIT OCW",
-        "3Blue1Brown",
-        "FreeCodeCamp"
-      ],
-      "blockedSites": [
-        "instagram.com",
-        "x.com",
-        "tiktok.com"
-      ],
-      "apps": [
-        {
-          "id": "instagram",
-          "name": "Instagram",
-          "icon": "📸",
-          "blocked": true,
-          "limit": 30,
-          "used": 24,
-          "domain": "instagram.com"
-        },
-        {
-          "id": "youtube",
-          "name": "YouTube",
-          "icon": "▶️",
-          "blocked": true,
-          "limit": 45,
-          "used": 38,
-          "domain": "youtube.com"
-        },
-        {
-          "id": "tiktok",
-          "name": "TikTok",
-          "icon": "🎵",
-          "blocked": true,
-          "limit": 20,
-          "used": 18,
-          "domain": "tiktok.com"
-        },
-        {
-          "id": "snapchat",
-          "name": "Snapchat",
-          "icon": "👻",
-          "blocked": true,
-          "limit": 15,
-          "used": 6,
-          "domain": "snapchat.com"
-        },
-        {
-          "id": "x",
-          "name": "X (Twitter)",
-          "icon": "𝕏",
-          "blocked": false,
-          "limit": 20,
-          "used": 9,
-          "domain": "x.com"
-        },
-        {
-          "id": "reddit",
-          "name": "Reddit",
-          "icon": "👽",
-          "blocked": false,
-          "limit": 25,
-          "used": 12,
-          "domain": "reddit.com"
-        }
-      ],
-      "schedules": [
-        {
-          "id": "s1",
-          "name": "Morning Study",
-          "time": "06:00 – 09:00",
-          "days": [
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
-          ],
-          "enabled": true,
-          "strict": true
-        },
-        {
-          "id": "s2",
-          "name": "Deep Work Block",
-          "time": "14:00 – 17:00",
-          "days": [
-            1,
-            2,
-            3,
-            4,
-            5
-          ],
-          "enabled": true,
-          "strict": false
-        },
-        {
-          "id": "s3",
-          "name": "Sleep Guard",
-          "time": "23:00 – 06:00",
-          "days": [
-            0,
-            1,
-            2,
-            3,
-            4,
-            5,
-            6
-          ],
-          "enabled": true,
-          "strict": true
-        }
-      ],
-      "sessions": [
-        {
-          "id": "seed1",
-          "subject": "Physics",
-          "mins": 45,
-          "date": "2026-12-31T17:53:21.521Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed2",
-          "subject": "Maths",
-          "mins": 50,
-          "date": "2026-12-31T17:53:21.521Z",
-          "mode": "pomodoro"
-        },
-        {
-          "id": "seed3",
-          "subject": "Study",
-          "mins": 60,
-          "date": "2026-12-30T17:53:21.521Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed4",
-          "subject": "Coding",
-          "mins": 75,
-          "date": "2026-12-29T17:53:21.521Z",
-          "mode": "pomodoro"
-        },
-        {
-          "id": "seed5",
-          "subject": "Reading",
-          "mins": 40,
-          "date": "2026-12-28T17:53:21.521Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed6",
-          "subject": "Maths",
-          "mins": 90,
-          "date": "2026-12-27T17:53:21.521Z",
-          "mode": "timer"
-        },
-        {
-          "id": "seed7",
-          "subject": "Physics",
-          "mins": 55,
-          "date": "2026-12-26T17:53:21.521Z",
-          "mode": "pomodoro"
-        },
-        {
-          "id": "seed8",
-          "subject": "Study",
-          "mins": 35,
-          "date": "2026-12-25T17:53:21.521Z",
-          "mode": "stopwatch"
-        }
-      ],
-      "createdAt": "2026-12-31T17:53:21.521Z",
-      "updatedAt": "2026-12-31T17:55:08.852Z"
-    }
-  },
-  "rooms": {
-    "Entrance Exams": {
-      "code": "FG2026",
-      "live": 1482,
-      "members": [
-        {
-          "name": "Aarav",
-          "emoji": "🧑‍💻",
-          "mins": 1400
-        },
-        {
-          "name": "Meera",
-          "emoji": "👩‍🎓",
-          "mins": 1155
-        },
-        {
-          "name": "Kabir",
-          "emoji": "🧑‍🎓",
-          "mins": 975
-        },
-        {
-          "name": "Riya",
-          "emoji": "📚",
-          "mins": 810
-        },
-        {
-          "name": "Ethan",
-          "emoji": "🎧",
-          "mins": 640
-        },
-        {
-          "name": "Zoya",
-          "emoji": "✨",
-          "mins": 520
-        }
-      ]
-    },
-    "University": {
-      "code": "UNI404",
-      "live": 864,
-      "members": [
-        {
-          "name": "Daniel",
-          "emoji": "🎓",
-          "mins": 1220
-        },
-        {
-          "name": "Ananya",
-          "emoji": "☕",
-          "mins": 1080
-        },
-        {
-          "name": "Leo",
-          "emoji": "🦉",
-          "mins": 890
-        },
-        {
-          "name": "Priya",
-          "emoji": "📖",
-          "mins": 740
-        },
-        {
-          "name": "Noah",
-          "emoji": "🧠",
-          "mins": 615
-        }
-      ]
-    },
-    "Coding": {
-      "code": "DEV99X",
-      "live": 539,
-      "members": [
-        {
-          "name": "Sana",
-          "emoji": "💻",
-          "mins": 1340
-        },
-        {
-          "name": "Vikram",
-          "emoji": "⚡",
-          "mins": 1120
-        },
-        {
-          "name": "Maya",
-          "emoji": "🚀",
-          "mins": 910
-        },
-        {
-          "name": "Arjun",
-          "emoji": "🛠️",
-          "mins": 760
-        },
-        {
-          "name": "Kai",
-          "emoji": "🌙",
-          "mins": 590
-        }
-      ]
-    },
-    "JEE / NEET": {
-      "code": "TOP100",
-      "live": 2109,
-      "members": [
-        {
-          "name": "Ishaan",
-          "emoji": "🔥",
-          "mins": 1580
-        },
-        {
-          "name": "Diya",
-          "emoji": "🎯",
-          "mins": 1390
-        },
-        {
-          "name": "Rohan",
-          "emoji": "📐",
-          "mins": 1245
-        },
-        {
-          "name": "Neha",
-          "emoji": "🧪",
-          "mins": 980
-        },
-        {
-          "name": "Aditya",
-          "emoji": "🌿",
-          "mins": 840
-        }
-      ]
+      "sessions": [],
+      "createdAt": "2027-01-01T10:32:05.248Z",
+      "updatedAt": "2027-01-01T10:32:05.248Z"
     }
   }
 }

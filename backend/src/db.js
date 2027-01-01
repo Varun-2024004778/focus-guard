@@ -34,10 +34,10 @@ function createDefaultUser(deviceId) {
     soundVolume: 0.45,
     dailyGoalMins: 240,
     studyDaysTarget: 25,
-    streak: 12,
-    blockedCount: 14,
-    savedMinutes: 130,
-    phoneUnlocks: 34,
+    streak: 0,
+    blockedCount: 0,
+    savedMinutes: 0,
+    phoneUnlocks: 0,
     restDates: [],
     dailyRecords: {},
     guards: {
@@ -52,47 +52,22 @@ function createDefaultUser(deviceId) {
     ytChannels: ['Khan Academy', 'MIT OCW', '3Blue1Brown', 'FreeCodeCamp'],
     blockedSites: ['instagram.com', 'x.com', 'tiktok.com'],
     apps: [
-      { id: 'instagram', name: 'Instagram', icon: '📸', category: 'distracting', blocked: true, limit: 30, used: 54, opens: 19, domain: 'instagram.com' },
-      { id: 'youtube', name: 'YouTube', icon: '▶️', category: 'mixed', blocked: true, limit: 45, used: 42, opens: 11, domain: 'youtube.com' },
-      { id: 'tiktok', name: 'TikTok', icon: '🎵', category: 'distracting', blocked: true, limit: 20, used: 28, opens: 14, domain: 'tiktok.com' },
-      { id: 'snapchat', name: 'Snapchat', icon: '👻', category: 'distracting', blocked: true, limit: 15, used: 12, opens: 9, domain: 'snapchat.com' },
-      { id: 'x', name: 'X (Twitter)', icon: '𝕏', category: 'distracting', blocked: false, limit: 20, used: 16, opens: 8, domain: 'x.com' },
-      { id: 'reddit', name: 'Reddit', icon: '👽', category: 'distracting', blocked: false, limit: 25, used: 14, opens: 6, domain: 'reddit.com' },
-      { id: 'whatsapp', name: 'WhatsApp', icon: '💬', category: 'mixed', blocked: false, limit: 40, used: 22, opens: 18, domain: 'web.whatsapp.com' },
-      { id: 'notion', name: 'Notion', icon: '📝', category: 'productive', blocked: false, limit: 180, used: 38, opens: 5, domain: 'notion.so' },
-      { id: 'docs', name: 'Study PDFs', icon: '📚', category: 'productive', blocked: false, limit: 240, used: 64, opens: 4, domain: 'scholar.google.com' }
+      { id: 'instagram', name: 'Instagram', icon: '📸', category: 'distracting', blocked: true, limit: 30, used: 0, opens: 0, domain: 'instagram.com' },
+      { id: 'youtube', name: 'YouTube', icon: '▶️', category: 'mixed', blocked: true, limit: 45, used: 0, opens: 0, domain: 'youtube.com' },
+      { id: 'tiktok', name: 'TikTok', icon: '🎵', category: 'distracting', blocked: true, limit: 20, used: 0, opens: 0, domain: 'tiktok.com' },
+      { id: 'snapchat', name: 'Snapchat', icon: '👻', category: 'distracting', blocked: true, limit: 15, used: 0, opens: 0, domain: 'snapchat.com' },
+      { id: 'x', name: 'X (Twitter)', icon: '𝕏', category: 'distracting', blocked: false, limit: 20, used: 0, opens: 0, domain: 'x.com' },
+      { id: 'reddit', name: 'Reddit', icon: '👽', category: 'distracting', blocked: false, limit: 25, used: 0, opens: 0, domain: 'reddit.com' },
+      { id: 'whatsapp', name: 'WhatsApp', icon: '💬', category: 'mixed', blocked: false, limit: 40, used: 0, opens: 0, domain: 'web.whatsapp.com' },
+      { id: 'notion', name: 'Notion', icon: '📝', category: 'productive', blocked: false, limit: 180, used: 0, opens: 0, domain: 'notion.so' },
+      { id: 'docs', name: 'Study PDFs', icon: '📚', category: 'productive', blocked: false, limit: 240, used: 0, opens: 0, domain: 'scholar.google.com' }
     ],
     schedules: [
       { id: 's1', name: 'Morning Study', time: '06:00 – 09:00', days: [1, 2, 3, 4, 5, 6], enabled: true, strict: true },
       { id: 's2', name: 'Deep Work Block', time: '14:00 – 17:00', days: [1, 2, 3, 4, 5], enabled: true, strict: false },
       { id: 's3', name: 'Sleep Guard', time: '23:00 – 06:00', days: [0, 1, 2, 3, 4, 5, 6], enabled: true, strict: true }
     ],
-    sessions: [
-      { id: 'seed1', subject: 'Physics', mins: 45, date: daysAgoIso(0), mode: 'timer' },
-      { id: 'seed2', subject: 'Maths', mins: 50, date: daysAgoIso(0), mode: 'pomodoro' },
-      { id: 'seed3', subject: 'Study', mins: 120, date: daysAgoIso(1), mode: 'timer' },
-      { id: 'seed4', subject: 'Coding', mins: 185, date: daysAgoIso(2), mode: 'pomodoro' },
-      { id: 'seed5', subject: 'Reading', mins: 250, date: daysAgoIso(3), mode: 'timer' },
-      { id: 'seed6', subject: 'Maths', mins: 240, date: daysAgoIso(4), mode: 'timer' },
-      { id: 'seed7', subject: 'Physics', mins: 155, date: daysAgoIso(5), mode: 'pomodoro' },
-      { id: 'seed8', subject: 'Study', mins: 90, date: daysAgoIso(6), mode: 'stopwatch' },
-      { id: 'seed9', subject: 'Exam Prep', mins: 260, date: daysAgoIso(7), mode: 'pomodoro' },
-      { id: 'seed10', subject: 'Physics', mins: 240, date: daysAgoIso(8), mode: 'timer' },
-      { id: 'seed11', subject: 'Maths', mins: 190, date: daysAgoIso(9), mode: 'timer' },
-      { id: 'seed12', subject: 'Coding', mins: 270, date: daysAgoIso(10), mode: 'pomodoro' },
-      { id: 'seed13', subject: 'Study', mins: 140, date: daysAgoIso(12), mode: 'timer' },
-      { id: 'seed14', subject: 'Reading', mins: 255, date: daysAgoIso(13), mode: 'timer' },
-      { id: 'seed15', subject: 'Physics', mins: 245, date: daysAgoIso(14), mode: 'pomodoro' },
-      { id: 'seed16', subject: 'Maths', mins: 110, date: daysAgoIso(15), mode: 'timer' },
-      { id: 'seed17', subject: 'Exam Prep', mins: 260, date: daysAgoIso(17), mode: 'timer' },
-      { id: 'seed18', subject: 'Study', mins: 240, date: daysAgoIso(18), mode: 'pomodoro' },
-      { id: 'seed19', subject: 'Coding', mins: 95, date: daysAgoIso(19), mode: 'timer' },
-      { id: 'seed20', subject: 'Physics', mins: 250, date: daysAgoIso(21), mode: 'timer' },
-      { id: 'seed21', subject: 'Maths', mins: 170, date: daysAgoIso(22), mode: 'pomodoro' },
-      { id: 'seed22', subject: 'Study', mins: 240, date: daysAgoIso(24), mode: 'timer' },
-      { id: 'seed23', subject: 'Reading', mins: 130, date: daysAgoIso(26), mode: 'stopwatch' },
-      { id: 'seed24', subject: 'Exam Prep', mins: 280, date: daysAgoIso(28), mode: 'pomodoro' }
-    ],
+    sessions: [],
     createdAt: new Date().toISOString(),
     updatedAt: new Date().toISOString()
   };
@@ -187,19 +162,23 @@ class JsonStore {
       }))
       .sort((a, b) => b.mins - a.mins);
 
+    const history30d = this.compute30DayHistory(user);
+    user.streak = history30d.currentStreak;
+    const liveSaved = (user.sessions || []).reduce((sum, s) => sum + Math.round((Number(s.mins) || 0) * 0.45), 0) + ((Number(user.blockedCount) || 0) * 5);
+
     return {
       todayMins,
       dailyGoalMins: user.dailyGoalMins,
       goalPct: Math.min(100, Math.round((todayMins / user.dailyGoalMins) * 100)),
-      blockedCount: user.blockedCount,
-      savedMinutes: user.savedMinutes,
+      blockedCount: Number(user.blockedCount) || 0,
+      savedMinutes: liveSaved,
       sessionCount: user.sessions.length,
-      streak: user.streak,
+      streak: history30d.currentStreak,
       weekTotalMins,
       weekly,
       subjects,
       usage: this.computeUsageInsights(user),
-      history30d: this.compute30DayHistory(user)
+      history30d
     };
   }
 

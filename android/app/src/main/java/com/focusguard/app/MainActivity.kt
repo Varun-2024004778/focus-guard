@@ -63,6 +63,22 @@ class MainActivity : AppCompatActivity() {
         fun hasUsagePermission(): Boolean = UsageStatsHelper.hasUsagePermission(this@MainActivity)
 
         @JavascriptInterface
+        fun isAccessibilityEnabled(): Boolean {
+            val expected = "$packageName/${FocusAccessibilityService::class.java.canonicalName}"
+            val enabled = Settings.Secure.getString(
+                contentResolver,
+                Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
+            ) ?: return false
+            return enabled.split(':').any {
+                it.equals(expected, ignoreCase = true) ||
+                    it.contains(FocusAccessibilityService::class.java.simpleName)
+            }
+        }
+
+        @JavascriptInterface
+        fun hasOverlayPermission(): Boolean = Settings.canDrawOverlays(this@MainActivity)
+
+        @JavascriptInterface
         fun openUsageSettings() {
             startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
@@ -85,13 +101,23 @@ class MainActivity : AppCompatActivity() {
         fun getTodayUsageJson(): String = UsageStatsHelper.getTodayUsageJson(this@MainActivity)
 
         @JavascriptInterface
+        fun getInstalledAppsJson(): String = UsageStatsHelper.getInstalledAppsJson(this@MainActivity)
+
+        @JavascriptInterface
+        fun getBlockedCount(): Int = store.getBlockedCount()
+
+        @JavascriptInterface
         fun syncGuardRules(jsonStr: String) = store.syncFromWebJson(jsonStr)
 
         @JavascriptInterface
         fun startFocusService(subject: String, strict: Boolean, durationMins: Int) {
             store.isFocusActive = true
             store.strictMode = strict
-            store.focusEndEpochMs = System.currentTimeMillis() + (durationMins * 60_000L)
+            store.focusEndEpochMs = if (durationMins > 0) {
+                System.currentTimeMillis() + (durationMins * 60_000L)
+            } else {
+                0L
+            }
             val svc = Intent(this@MainActivity, FocusTimerService::class.java).apply {
                 action = FocusTimerService.ACTION_START
                 putExtra("subject", subject)
