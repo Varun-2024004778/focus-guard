@@ -1125,7 +1125,13 @@
   const settingsInstallBtn = $('#settingsInstallBtn');
   if (settingsInstallBtn) settingsInstallBtn.addEventListener('click', triggerInstall);
 
-  if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((r) => r.unregister().catch(() => {}));
+      }).catch(() => {});
+    });
+  }
 
   window.addEventListener('fg:apps-updated', () => {
     try {

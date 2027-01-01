@@ -1690,27 +1690,21 @@ input[type="range"] {
   vertical-align: -1px;
 }
 
-/* Native Full-Screen Mobile Mode */
+/* Mobile Web Download Page Mode (shows Download APK card instead of fake web app) */
 @media (max-width: 880px) {
-  .desktop-side { display: none; }
-  .shell { padding: 0; gap: 0; background: var(--bg); }
-  .phone-frame {
-    width: 100vw;
+  .shell {
+    padding: 28px 20px;
+    gap: 0;
     height: 100dvh;
-    border-radius: 0;
-    border: none;
-    box-shadow: none;
+    overflow-y: auto;
   }
-  .phone-notch { display: none; }
-  .app-status-bar {
-    padding-top: max(12px, env(safe-area-inset-top));
+  .desktop-side {
+    display: flex;
+    max-width: 440px;
+    width: 100%;
   }
-  .bottom-nav {
-    height: calc(var(--nav-height) + env(safe-area-inset-bottom));
-    padding-bottom: max(10px, env(safe-area-inset-bottom));
-  }
-  .app-viewport {
-    padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom) + 28px);
+  .phone-frame {
+    display: none;
   }
 }
 
@@ -1724,5 +1718,5 @@ input[type="range"] {
     border: none;
     box-shadow: none;
   }
-  .phone-notch { display: none; }
+  .phone-notch, .app-status-bar { display: none; }
 }
