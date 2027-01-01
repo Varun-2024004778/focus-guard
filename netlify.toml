@@ -1,6 +1,8 @@
-"$schema" = "https://open-api.netlify.com/netlify.schema.json"
-
-# Plain HTML/CSS/JS site: there is nothing to install or compile, so no build
-# command is set and the frontend folder is published as it is.
 [build]
   publish = "frontend"
+
+[[headers]]
+  for = "/focus-guard.apk"
+  [headers.values]
+    Content-Type = "application/vnd.android.package-archive"
+    Content-Disposition = "attachment; filename=\"focus-guard.apk\""
