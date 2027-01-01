@@ -1,46 +1,64 @@
 # Focus Guard
 
-100% free-forever study timer, Pomodoro, Strict Mode, YouTube Study Mode, focus sounds, study groups, and screen-time tracker — with **separated Frontend & Backend**.
+Android-first study timer, Pomodoro, Stopwatch, Strict Mode, real-time phone usage tracker, and app/Reels/Shorts blocker — with an offline **Android APK** (`focus-guard.apk`), a **web frontend** (`frontend/`), a zero-dependency **Node.js backend** (`backend/`), and **Vercel** deployment support.
+
+## Key Features
+- **Focus Modes:** Timer (presets + custom 5m–240m duration), 4-round Pomodoro, and Stopwatch with a customizable **Daily Focus Goal**.
+- **Real Android Blocker (`android/`):** Blocks selected installed apps (**+ Choose Apps**), Instagram Reels, YouTube Shorts, and distracting domains **only while a focus session is active**.
+- **Floating Timer Popup:** Shows a draggable `MM:SS · Subject` overlay while a session is running, and stops automatically when the session ends or the app is closed from Recents.
+- **Always Allowed Safety:** Phone Calls, SMS, Maps, and UPI/payment/banking apps & pages (PhonePe, Google Pay, Paytm, BHIM, SBI YONO, etc.) are never blocked.
+- **Real-Time Stats & Top 5 Distracting Apps:** Tracks streaks, focus hours, 30-day study record, and your **Top 5 Distracting Apps** from real `UsageStatsManager` data.
 
 ## Folder Structure
 ```text
-├── backend/              # Standalone Node.js REST API (port 4000, zero npm deps!)
-│   ├── src/
-│   │   ├── server.js     # HTTP server + CORS + JSON body parser
-│   │   ├── routes.js     # All /api/* endpoints
-│   │   ├── db.js         # Persistent atomic JSON datastore (backend/data/db.json)
-│   │   └── validators.js # Input validation & sanitization
-│   ├── tests/api.test.js # Backend unit test suite
-│   ├── package.json
-│   └── README.md
-├── frontend/             # Installable mobile PWA (HTML/CSS/JS + offline sounds)
+├── android/                  # Native Android project (Kotlin + WebView, builds focus-guard.apk)
+│   ├── app/src/main/java/    # FocusAccessibilityService, FocusTimerService, UsageStatsHelper, etc.
+│   ├── app/src/main/assets/www/
+│   └── BUILD_APK.md          # Android Studio / Gradle APK build guide
+├── api/
+│   └── [...path].js          # Vercel Serverless Function adapter for /api/*
+├── backend/                  # Standalone Node.js REST API (port 4000, zero npm deps)
+│   ├── src/                  # server.js, routes.js, db.js, validators.js
+│   ├── tests/api.test.js     # Backend API unit test suite
+│   └── package.json
+├── frontend/                 # Web frontend + focus-guard.apk download page (port 3000)
 │   ├── index.html
 │   ├── styles.css
-│   ├── config.js         # Configurable API base URL
-│   ├── api.js            # REST API client (with offline fallback)
-│   ├── app.js            # UI, timers, audio engine & API sync
-│   ├── manifest.json     # PWA manifest for mobile Home Screen install
-│   ├── sw.js             # Offline service worker
-│   └── assets/           # Original Focus Guard icon & mascot
-├── focus-guard-design.md # Full mobile UX/UI spec + native Android/iOS blueprint
-└── regain-research.md    # Research collected from regainapp.ai
+│   ├── config.js
+│   ├── api.js
+│   ├── app.js
+│   ├── dev-server.js         # Local dev server (serves /focus-guard.apk from latest debug build)
+│   ├── focus-guard.apk       # Latest APK copy for static hosting / Vercel download
+│   ├── sw.js
+│   └── assets/
+├── vercel.json               # Vercel outputDirectory ("frontend") + APK download headers
+└── README.md
 ```
 
-## Quick Start (2 Terminals)
+## Build the Android APK (`focus-guard.apk`)
+1. From `android/`, run:
+   ```powershell
+   cd android
+   .\gradlew.bat assembleDebug
+   ```
+   *(Or open `android/` in Android Studio and use **Build → Build Bundle(s) / APK(s) → Build APK(s)**.)*
+2. Output APK: `android/app/build/outputs/apk/debug/focus-guard.apk`.
+3. Install on your Android phone and grant **Accessibility Service**, **Usage Access**, and **Display over other apps** under **Settings → Android System Blocker**.
 
-**Terminal 1 — Start Backend API:**
+## Run Locally (Backend + Frontend)
+
+**Terminal 1 — Start Backend API (`port 4000`):**
 ```powershell
 cd backend
 npm start
 # Health check: http://localhost:4000/api/health
 ```
 
-**Terminal 2 — Serve Frontend PWA:**
+**Terminal 2 — Start Frontend (`port 3000`):**
 ```powershell
 cd frontend
-npx serve -l 3000
-# Open http://localhost:3000 on PC
-# Or open http://<YOUR-PC-WIFI-IP>:3000 on your mobile phone!
+node dev-server.js
+# Open http://localhost:3000
 ```
 
 ## Test Backend
@@ -49,7 +67,7 @@ cd backend
 npm test
 ```
 
-## Install on Your Mobile
-1. Open the frontend URL on Chrome (Android) or Safari (iOS).
-2. Tap **Add to Home Screen** (or **Install app**).
-3. In **Settings → API Server URL**, point your phone to `http://<YOUR-PC-WIFI-IP>:4000/api` (or any free cloud host where you deploy `backend/`).
+## Deploy on Vercel
+- `vercel.json` serves `frontend/` as the static root, routes `/api/*` through `api/[...path].js`, and configures `/focus-guard.apk` download headers.
+- Push to GitHub and import into Vercel (Framework Preset: **Other**), or run `npx vercel --prod` from the project root.
+- If you rebuild `android/app/build/outputs/apk/debug/focus-guard.apk`, copy it to `frontend/focus-guard.apk` before deploying to Vercel so the hosted **Download** button serves the new build.
